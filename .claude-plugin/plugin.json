@@ -1,0 +1,14 @@
+{
+  "name": "myteampoint",
+  "displayName": "MyTeamPoint",
+  "description": "Ask about all your computers and servers, find what needs attention, and prepare fixes that a person approves in MyTeamPoint.",
+  "version": "1.0.0",
+  "author": {
+    "name": "MyTeamPoint",
+    "url": "https://myteampoint.com"
+  },
+  "homepage": "https://myteampoint.com/integrations/claude",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://myteampoint.com/privacy",
+  "keywords": ["it-management", "devices", "servers", "monitoring", "help-desk"]
+}
