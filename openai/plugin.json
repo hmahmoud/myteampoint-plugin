@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Ask about all your computers and servers, find what needs attention, and prepare fixes that a person approves in MyTeamPoint.",
   "author": {
-    "name": "MyTeamPoint Team",
+    "name": "MyTeamPoint",
     "url": "https://myteampoint.com"
   },
   "homepage": "https://myteampoint.com/integrations/chatgpt",
@@ -18,7 +18,7 @@
         "displayName": "MyTeamPoint",
         "shortDescription": "Ask about all your devices",
         "longDescription": "For IT providers, IT teams and people who run their own servers. Ask about the computers and servers in your MyTeamPoint account: which are offline, what needs updating, which alerts and tickets are open, and why a device is slow. MyTeamPoint answers with live information and only what your role allows. It can also prepare a change, such as restarting a service or replying to a ticket. A prepared change waits in MyTeamPoint until a person approves it there. Requires a MyTeamPoint account with at least one device. It cannot approve changes, open a remote screen or run commands by itself.",
-        "developerName": "MyTeamPoint Team",
+        "developerName": "Hassan Mahmoud",
         "category": "Productivity",
         "capabilities": [],
         "websiteURL": "https://myteampoint.com",
