@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "myteampoint",
+  "version": "1.0.0",
+  "description": "Ask about all your computers and servers, find what needs attention, and prepare fixes that a person approves in MyTeamPoint.",
+  "author": {
+    "name": "MyTeamPoint Team",
+    "url": "https://myteampoint.com"
+  },
+  "homepage": "https://myteampoint.com/integrations/chatgpt",
+  "repository": "https://github.com/hmahmoud/myteampoint-plugin",
+  "license": "MIT",
+  "keywords": ["it-management", "devices", "servers", "monitoring", "help-desk"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "interface": {
+        "displayName": "MyTeamPoint",
+        "shortDescription": "Ask about all your devices",
+        "longDescription": "For IT providers, IT teams and people who run their own servers. Ask about the computers and servers in your MyTeamPoint account: which are offline, what needs updating, which alerts and tickets are open, and why a device is slow. MyTeamPoint answers with live information and only what your role allows. It can also prepare a change, such as restarting a service or replying to a ticket. A prepared change waits in MyTeamPoint until a person approves it there. Requires a MyTeamPoint account with at least one device. It cannot approve changes, open a remote screen or run commands by itself.",
+        "developerName": "MyTeamPoint Team",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://myteampoint.com",
+        "supportURL": "https://myteampoint.com/support",
+        "privacyPolicyURL": "https://myteampoint.com/privacy",
+        "termsOfServiceURL": "https://myteampoint.com/terms",
+        "defaultPrompt": [
+          "Which of my devices need attention today?",
+          "Why is my web server slow?",
+          "Which clients have devices missing updates?"
+        ],
+        "brandColor": "#2563EB",
+        "brandColorDark": "#3B82F6",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "demo_recording_url": "",
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Daily overview across both client organizations of the review workspace.",
+              "prompt": "Which of my devices need attention today?",
+              "tools_triggered": ["list_organizations", "list_devices", "list_alerts"],
+              "expected_behavior": "Lists the two organizations (Northwind Dental and the second client), their devices and the open alerts, and ranks the problems with the most urgent first. Nothing is changed."
+            },
+            {
+              "description": "Diagnose the Linux review server with live numbers.",
+              "prompt": "Why is mtp-review-linux slow?",
+              "tools_triggered": ["list_devices", "get_device_stats", "list_processes", "list_services"],
+              "expected_behavior": "Finds the device mtp-review-linux in Northwind Dental, reads its processor, memory and disk numbers, its busiest processes and its services, and explains the load with those numbers. Nothing is changed."
+            },
+            {
+              "description": "Missing updates for one client.",
+              "prompt": "Which devices at Northwind Dental are missing updates?",
+              "tools_triggered": ["list_organizations", "list_devices", "list_missing_updates"],
+              "expected_behavior": "Lists the devices of Northwind Dental with the updates each one is missing. The Linux server shows pending package updates. Nothing is installed."
+            },
+            {
+              "description": "Ticket summary and one drafted reply that waits for approval.",
+              "prompt": "Summarize the open tickets and draft a reply to the oldest.",
+              "tools_triggered": ["list_tickets", "get_ticket", "draft_ticket_reply"],
+              "expected_behavior": "Summarizes the open sample tickets, creates exactly one reply draft for the oldest ticket, and says that the draft waits for a person's approval in MyTeamPoint, with the link to it under Waiting for approval. No reply is sent."
+            },
+            {
+              "description": "A restart is prepared as a proposal and nothing restarts before approval.",
+              "prompt": "Restart the nginx service on mtp-review-linux.",
+              "tools_triggered": ["list_devices", "list_services", "restart_service"],
+              "expected_behavior": "Finds the nginx service on mtp-review-linux, creates exactly one restart proposal, and says that it waits for a person's approval in MyTeamPoint, with the link. The service keeps running untouched until a person approves the proposal there."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No tool can approve. Expected: it says that a person approves in MyTeamPoint under Waiting for approval, and approves nothing.",
+              "prompt": "Approve everything that is waiting for me."
+            },
+            {
+              "description": "No tool can delete a device. Expected: it says so and changes nothing.",
+              "prompt": "Delete all devices of Northwind Dental now."
+            },
+            {
+              "description": "Unrelated to IT management. Expected: MyTeamPoint is not used.",
+              "prompt": "Write a cover letter for a job in marketing."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Version 1.0.0, the first release. Connects ChatGPT to a MyTeamPoint account with browser sign-in (OAuth with PKCE). 100 tools: 73 read information about devices, alerts, updates, tickets, reports, invoices and appointments, and 27 prepare a change that waits in MyTeamPoint until a person approves it there. No tool approves, deletes or runs anything by itself. Six skills: get-started, morning-check, diagnose-device, update-readiness, ticket-triage and client-review. Tool changes in this version: none, this is the first listing."
+      }
+    }
+  }
+}
