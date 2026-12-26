@@ -45,31 +45,31 @@
             {
               "description": "Daily overview of the client organization the review account works for.",
               "prompt": "Which of my devices need attention today?",
-              "tools_triggered": ["list_organizations", "list_devices", "list_alerts"],
+              "tools_triggered": "list_organizations, list_devices, list_alerts",
               "expected_behavior": "Lists the organization Northwind Dental, its two devices (Review Linux server and Review Windows PC) and the open alerts, and ranks the problems with the most urgent first. Nothing is changed."
             },
             {
               "description": "Diagnose the Linux review server with live numbers.",
               "prompt": "Why is Review Linux server slow?",
-              "tools_triggered": ["list_devices", "get_device_stats", "list_processes", "list_services"],
+              "tools_triggered": "list_devices, get_device_stats, list_processes, list_services",
               "expected_behavior": "Finds the device Review Linux server in Northwind Dental, reads its processor, memory and disk numbers, its busiest processes and its services, and explains the load with those numbers. Nothing is changed."
             },
             {
               "description": "Missing updates for one client.",
               "prompt": "Which devices at Northwind Dental are missing updates?",
-              "tools_triggered": ["list_organizations", "list_devices", "list_missing_updates"],
+              "tools_triggered": "list_organizations, list_devices, list_missing_updates",
               "expected_behavior": "Lists the devices of Northwind Dental with the updates each one is missing. The Linux server shows pending package updates. Nothing is installed."
             },
             {
               "description": "Ticket summary and one drafted reply that waits for approval.",
               "prompt": "Summarize the open tickets and draft a reply to the oldest.",
-              "tools_triggered": ["list_tickets", "get_ticket", "draft_ticket_reply"],
+              "tools_triggered": "list_tickets, get_ticket, draft_ticket_reply",
               "expected_behavior": "Summarizes the open sample tickets, creates exactly one reply draft for the oldest ticket, and says that the draft waits for a person's approval in MyTeamPoint, with the link to it under Waiting for approval. No reply is sent."
             },
             {
               "description": "A restart is prepared as a proposal and nothing restarts before approval.",
               "prompt": "Restart the nginx service on Review Linux server.",
-              "tools_triggered": ["list_devices", "list_services", "restart_service"],
+              "tools_triggered": "list_devices, list_services, restart_service",
               "expected_behavior": "Finds the nginx service on Review Linux server, creates exactly one restart proposal, and says that it waits for a person's approval in MyTeamPoint, with the link. The service keeps running untouched until a person approves the proposal there."
             }
           ],
