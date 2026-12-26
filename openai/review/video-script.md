@@ -20,7 +20,7 @@ paste it while the recording is paused, or let the password manager fill it.
 2. Choose **Read and propose**.
    "Read only lists the reading tools. Read and propose adds the tools that
    prepare a change for approval."
-3. Leave both organizations selected and click **Allow**.
+3. Leave the organization selected and click **Allow**.
 4. ChatGPT shows MyTeamPoint as connected.
 
 ## 3. One read question (about 30 seconds)
@@ -32,7 +32,7 @@ paste it while the recording is paused, or let the password manager fill it.
 
 ## 4. One proposal (about 30 seconds)
 
-1. Type: `Restart the nginx service on mtp-review-linux.`
+1. Type: `Restart the nginx service on Review Linux server.`
 2. ChatGPT asks to confirm the action. Confirm.
 3. The answer says the restart waits for approval and gives a link.
    "Nothing has restarted. The change waits in MyTeamPoint."

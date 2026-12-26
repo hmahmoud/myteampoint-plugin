@@ -32,10 +32,10 @@
         ],
         "brandColor": "#2563EB",
         "brandColorDark": "#3B82F6",
-        "composerIcon": "./assets/icon.png",
-        "composerIconDark": "./assets/icon-dark.png",
-        "logo": "./assets/logo.png",
-        "logoDark": "./assets/logo-dark.png"
+        "composerIcon": "./assets/icon.svg",
+        "composerIconDark": "./assets/icon-dark.svg",
+        "logo": "./assets/logo.svg",
+        "logoDark": "./assets/logo-dark.svg"
       },
       "review": {
         "demo_recording_url": "",
@@ -43,16 +43,16 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Daily overview across both client organizations of the review workspace.",
+              "description": "Daily overview of the client organization the review account works for.",
               "prompt": "Which of my devices need attention today?",
               "tools_triggered": ["list_organizations", "list_devices", "list_alerts"],
-              "expected_behavior": "Lists the two organizations (Northwind Dental and the second client), their devices and the open alerts, and ranks the problems with the most urgent first. Nothing is changed."
+              "expected_behavior": "Lists the organization Northwind Dental, its two devices (Review Linux server and Review Windows PC) and the open alerts, and ranks the problems with the most urgent first. Nothing is changed."
             },
             {
               "description": "Diagnose the Linux review server with live numbers.",
-              "prompt": "Why is mtp-review-linux slow?",
+              "prompt": "Why is Review Linux server slow?",
               "tools_triggered": ["list_devices", "get_device_stats", "list_processes", "list_services"],
-              "expected_behavior": "Finds the device mtp-review-linux in Northwind Dental, reads its processor, memory and disk numbers, its busiest processes and its services, and explains the load with those numbers. Nothing is changed."
+              "expected_behavior": "Finds the device Review Linux server in Northwind Dental, reads its processor, memory and disk numbers, its busiest processes and its services, and explains the load with those numbers. Nothing is changed."
             },
             {
               "description": "Missing updates for one client.",
@@ -68,9 +68,9 @@
             },
             {
               "description": "A restart is prepared as a proposal and nothing restarts before approval.",
-              "prompt": "Restart the nginx service on mtp-review-linux.",
+              "prompt": "Restart the nginx service on Review Linux server.",
               "tools_triggered": ["list_devices", "list_services", "restart_service"],
-              "expected_behavior": "Finds the nginx service on mtp-review-linux, creates exactly one restart proposal, and says that it waits for a person's approval in MyTeamPoint, with the link. The service keeps running untouched until a person approves the proposal there."
+              "expected_behavior": "Finds the nginx service on Review Linux server, creates exactly one restart proposal, and says that it waits for a person's approval in MyTeamPoint, with the link. The service keeps running untouched until a person approves the proposal there."
             }
           ],
           "negative": [

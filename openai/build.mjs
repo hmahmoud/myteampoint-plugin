@@ -96,6 +96,13 @@ function pngSize(buf) {
   if (buf.length < 24 || buf.readUInt32BE(0) !== 0x89504e47) return null;
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
+/** An SVG's size from its square viewBox; no script, no outside reference. */
+function svgSize(buf) {
+  const svg = buf.toString('utf8');
+  if (/<script|href=|url\(/i.test(svg)) return null;
+  const box = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+  return box ? { width: Number(box[1]), height: Number(box[2]) } : null;
+}
 for (const field of ['composerIcon', 'composerIconDark', 'logo', 'logoDark']) {
   const ref = ui[field];
   if (!ref) {
@@ -109,8 +116,8 @@ for (const field of ['composerIcon', 'composerIconDark', 'logo', 'logoDark']) {
     continue;
   }
   need(buf.length <= 5 * 1024 * 1024, `${ref} is over 5 MiB`);
-  const size = pngSize(buf);
-  need(size && size.width === size.height && size.width >= 48 && size.width <= 4096, `${ref} must be a square PNG of 48 to 4096 pixels`);
+  const size = ref.endsWith('.svg') ? svgSize(buf) : pngSize(buf);
+  need(size && size.width === size.height && size.width >= 48 && size.width <= 4096, `${ref} must be a square PNG or SVG of 48 to 4096 pixels`);
 }
 
 // Skills: a valid header each, get-started present, none names one AI product.
@@ -156,9 +163,10 @@ const banned = /\b(price|pricing|priced|free|trial|discount|coupon|promo(tion)?|
 const hit = banned.exec(listing);
 need(!hit, `the listing text has a word their rules forbid: "${hit?.[0]}"`);
 for (const [name, buf] of files) {
-  if (name.startsWith('assets/')) continue;
+  if (name.startsWith('assets/') && !name.endsWith('.svg')) continue;
   const body = buf.toString('utf8');
-  need(!/http:\/\//.test(body), `${name} has an address that is not https`);
+  // The SVG namespace is a name, not an address anything loads.
+  need(!/http:\/\//.test(body.replaceAll('http://www.w3.org/2000/svg', '')), `${name} has an address that is not https`);
   need(!/(sk-[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|password\s*[:=]|secret\s*[:=]|bearer\s+[A-Za-z0-9._-]{20,}|api[_-]?key\s*[:=])/i.test(body), `${name} has something that looks like a secret`);
   need(!/test_credentials|reviewer_instructions/.test(body), `${name} names a field the package may not carry`);
   need(!/[\u2013\u2014]/.test(body), `${name} has a long dash`);
