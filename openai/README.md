@@ -31,7 +31,7 @@ https. `npm run check:openai` runs the checks and writes nothing.
 | `plugin.json` | Manifest and listing. |
 | `mcp.json` | The connection. |
 | `skills/get-started/SKILL.md` | The first-steps skill the directory asks for. |
-| `assets/` | Square icons for light and dark. |
+| `assets/` | Square icons for light and dark, as SVG. |
 | `review/video-script.md` | The walkthrough that goes with a submission. |
 
 Nothing in this folder is read by the plugin at the root.
