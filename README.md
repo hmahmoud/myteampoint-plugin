@@ -14,6 +14,31 @@ You need a MyTeamPoint account. Create one at https://myteampoint.com.
 There are no hooks, no scripts, no local server and nothing to install or run
 on your computer.
 
+## Install
+
+The same plugin works in Claude and in GitHub Copilot.
+
+**GitHub Copilot in VS Code**
+
+1. Open the Command Palette and run `Chat: Install Plugin from Source`.
+2. Enter `https://github.com/hmahmoud/myteampoint-plugin`.
+3. Ask a question in agent mode, for example "Run my morning check". VS Code
+   opens the MyTeamPoint sign-in page the first time.
+
+**GitHub Copilot CLI**
+
+```
+copilot plugin install hmahmoud/myteampoint-plugin
+```
+
+**Claude**
+
+Follow the steps at https://myteampoint.com/integrations/claude.
+
+`plugin.json` and `mcp.json` at the root follow the Agent Plugins standard
+that GitHub Copilot reads. `.claude-plugin/plugin.json` and `.mcp.json` are
+the same plugin for Claude. Both point at the same server and the same skills.
+
 ## Skills
 
 | Skill | What it does |
