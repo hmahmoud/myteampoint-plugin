@@ -150,7 +150,7 @@ if (servers.length === 1) {
 const cases = openai.review?.test_cases ?? {};
 need(Array.isArray(cases.positive) && cases.positive.length >= 5, 'five positive test cases are required');
 need(Array.isArray(cases.negative) && cases.negative.length >= 3, 'three negative test cases are required');
-for (const c of cases.positive ?? []) need(c.description && c.prompt && Array.isArray(c.tools_triggered) && c.tools_triggered.length && c.expected_behavior, `positive case "${c.prompt}" needs description, prompt, tools_triggered and expected_behavior`);
+for (const c of cases.positive ?? []) need(c.description && c.prompt && typeof c.tools_triggered === "string" && c.tools_triggered.trim() && c.expected_behavior, `positive case "${c.prompt}" needs description, prompt, tools_triggered and expected_behavior`);
 for (const c of cases.negative ?? []) need(c.description && c.prompt, `negative case "${c.prompt}" needs description and prompt`);
 need(typeof openai.publication?.release_notes === 'string' && openai.publication.release_notes.length > 20, 'publication.release_notes is required');
 const video = openai.review?.demo_recording_url ?? '';
