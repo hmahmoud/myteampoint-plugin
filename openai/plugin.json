@@ -19,7 +19,7 @@
         "shortDescription": "Ask about all your devices",
         "longDescription": "For IT providers, IT teams and people who run their own servers. Ask about the computers and servers in your MyTeamPoint account: which are offline, what needs updating, which alerts and tickets are open, and why a device is slow. MyTeamPoint answers with live information and only what your role allows. It can also prepare a change, such as restarting a service or replying to a ticket. A prepared change waits in MyTeamPoint until a person approves it there. Requires a MyTeamPoint account with at least one device. It cannot approve changes, open a remote screen or run commands by itself.",
         "developerName": "Hassan Mahmoud",
-        "category": "Productivity",
+        "category": "Business & Operations",
         "capabilities": [],
         "websiteURL": "https://myteampoint.com",
         "supportURL": "https://myteampoint.com/support",
@@ -90,7 +90,7 @@
         }
       },
       "publication": {
-        "release_notes": "Version 1.0.0, the first release. Connects ChatGPT to a MyTeamPoint account with browser sign-in (OAuth with PKCE). 100 tools: 73 read information about devices, alerts, updates, tickets, reports, invoices and appointments, and 27 prepare a change that waits in MyTeamPoint until a person approves it there. No tool approves, deletes or runs anything by itself. Six skills: get-started, morning-check, diagnose-device, update-readiness, ticket-triage and client-review. Tool changes in this version: none, this is the first listing."
+        "release_notes": "Version 1.0.0, the first release. Connects ChatGPT to a MyTeamPoint account with browser sign-in (OAuth with PKCE). 98 tools: 72 read information about devices, alerts, updates, tickets, reports, invoices and appointments, and 26 prepare a change that waits in MyTeamPoint until a person approves it there. No tool approves, deletes or runs anything by itself. Six skills: get-started, morning-check, diagnose-device, update-readiness, ticket-triage and client-review. Tool changes in this version: none, this is the first listing."
       }
     }
   }
