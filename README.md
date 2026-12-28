@@ -27,9 +27,8 @@ The same plugin works in Claude and in GitHub Copilot.
 
 **GitHub Copilot CLI**
 
-```
-copilot plugin install hmahmoud/myteampoint-plugin
-```
+Add the plugin `hmahmoud/myteampoint-plugin`, as GitHub's own documentation
+describes.
 
 **Claude**
 
@@ -39,9 +38,9 @@ Follow the steps at https://myteampoint.com/integrations/claude.
 
 Follow the steps at https://myteampoint.com/integrations/chatgpt.
 
-`plugin.json` and `mcp.json` at the root follow the Agent Plugins standard
-that GitHub Copilot reads. `.claude-plugin/plugin.json` and `.mcp.json` are
-the same plugin for Claude. Both point at the same server and the same skills.
+The repository describes the plugin twice, once in the format Claude reads and
+once in the Agent Plugins format GitHub Copilot reads. Both name the same
+MyTeamPoint server and the same five skills.
 
 ## Skills
 
@@ -85,8 +84,7 @@ change waits in MyTeamPoint under "Waiting for approval" until a person
 approves it there. Nothing changes on a device, and nothing is sent to a
 client, before that approval.
 
-The assistant cannot approve changes, open a remote screen or run commands by
-itself.
+The assistant cannot approve a change or open a remote screen.
 
 ## Example questions
 
