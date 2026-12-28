@@ -4,43 +4,11 @@ MyTeamPoint looks after computers and servers for IT providers, IT teams and
 people who run their own servers. This plugin connects your AI assistant to
 your MyTeamPoint account and adds five skills for everyday IT work.
 
-You need a MyTeamPoint account. Create one at https://myteampoint.com.
+You need a MyTeamPoint account. The plugin connects to the remote MyTeamPoint
+service at https://api.myteampoint.com/mcp. Claude and GitHub Copilot use
+the same five skills.
 
-## What the plugin contains
-
-- One connection to the MyTeamPoint server at `https://api.myteampoint.com/mcp`.
-- Five skills, each a plain text file under `skills/`.
-
-There are no hooks, no scripts, no local server and nothing to install or run
-on your computer.
-
-## Install
-
-The same plugin works in Claude and in GitHub Copilot.
-
-**GitHub Copilot in VS Code**
-
-1. Open the Command Palette and run `Chat: Install Plugin from Source`.
-2. Enter `https://github.com/hmahmoud/myteampoint-plugin`.
-3. Ask a question in agent mode, for example "Run my morning check". VS Code
-   opens the MyTeamPoint sign-in page the first time.
-
-**GitHub Copilot CLI**
-
-Add the plugin `hmahmoud/myteampoint-plugin`, as GitHub's own documentation
-describes.
-
-**Claude**
-
-Follow the steps at https://myteampoint.com/integrations/claude.
-
-**ChatGPT**
-
-Follow the steps at https://myteampoint.com/integrations/chatgpt.
-
-The repository describes the plugin twice, once in the format Claude reads and
-once in the Agent Plugins format GitHub Copilot reads. Both name the same
-MyTeamPoint server and the same five skills.
+[MyTeamPoint](https://myteampoint.com) | [Claude integration](https://myteampoint.com/integrations/claude) | [ChatGPT integration](https://myteampoint.com/integrations/chatgpt)
 
 ## Skills
 
@@ -70,21 +38,56 @@ AI assistant, Connected apps.
   reports, invoices and appointments, within your own role and the
   organizations you chose.
 - What it reads is sent to the AI provider you use the plugin with, as part
-  of your conversation. MyTeamPoint sends nothing to any other party.
+  of your conversation. The connection itself sends it to nobody else.
 - MyTeamPoint keeps an audit record of every call the assistant makes.
 - The plugin itself stores nothing and collects nothing.
 
-Privacy policy: https://myteampoint.com/privacy
+[Privacy policy](https://myteampoint.com/privacy)
 
-## What it can propose
+## What the tools can do in your name
 
-With "read and propose", the assistant can prepare a change, for example
-restarting a service, replying to a ticket or drafting an invoice. A prepared
-change waits in MyTeamPoint under "Waiting for approval" until a person
-approves it there. Nothing changes on a device, and nothing is sent to a
-client, before that approval.
+The MyTeamPoint server has up to 100 tools. Which ones you get depends on your
+role and on your choice at sign-in. With **read only** you get the tools that
+read, and none of the changes below.
 
-The assistant cannot approve a change or open a remote screen.
+**Read (73 tools).** Devices, their state, logs, updates and backups, alerts,
+checks, security findings, tickets and chats, invoices and contracts,
+appointments, Microsoft 365 users and devices, the audit record, and rows from
+the databases you connected to MyTeamPoint. One of these tools, `run_report`,
+also saves the finished report in MyTeamPoint. None of them changes a device
+or contacts anyone.
+
+**Prepare a change (27 tools).** These tools only write a draft. The draft
+waits in MyTeamPoint under "Waiting for approval" until a person with the
+right role approves it there. The assistant cannot approve it. After the
+approval, a draft can:
+
+- **Send.** Email a ticket reply to your client, email the invitations of an
+  appointment, or show a message on the screen of a device.
+- **Delete.** Delete or overwrite data in a database, remove files and
+  container images to free disk space, or remove a threat that Microsoft
+  Defender found. A backup run also removes older backups that its retention
+  rules no longer keep.
+- **Change access.** A database change can also change what a database user may
+  do. No tool changes who can sign in to MyTeamPoint, a person's role or what
+  is shared with whom.
+- **Change a device.** Restart it now or at a planned time, apply updates,
+  start, stop or restart a service or a container, end a process, run a
+  backup, a virus scan or a scan for updates, refresh the virus definitions,
+  scan your network, or run a script that your organization approved before.
+  Such a script does whatever it was written to do.
+- **Write a record.** Open a ticket, add a note to a ticket or an alert,
+  acknowledge an alert, book an appointment, or create a draft invoice.
+
+Automation rules that your organization set up in MyTeamPoint react to an
+approved change as they do to any other.
+
+**Pay and publish.** No tool pays, charges a card, moves money or publishes
+anything in public. A draft invoice is not sent to the client: a person checks
+it and issues it in MyTeamPoint.
+
+No tool opens a remote screen. The plugin itself is text and one web
+connection; nothing in it runs on your computer.
 
 ## Example questions
 
@@ -96,7 +99,7 @@ The assistant cannot approve a change or open a remote screen.
 
 ## Support
 
-https://myteampoint.com/support
+[MyTeamPoint support](https://myteampoint.com/support)
 
 ## License
 
