@@ -37,9 +37,7 @@ Follow the steps at https://myteampoint.com/integrations/claude.
 
 **ChatGPT**
 
-Follow the steps at https://myteampoint.com/integrations/chatgpt. The package
-for ChatGPT is built from `openai/` with `npm run build:openai`; see
-`openai/README.md`.
+Follow the steps at https://myteampoint.com/integrations/chatgpt.
 
 `plugin.json` and `mcp.json` at the root follow the Agent Plugins standard
 that GitHub Copilot reads. `.claude-plugin/plugin.json` and `.mcp.json` are
