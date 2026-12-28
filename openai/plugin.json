@@ -38,7 +38,7 @@
         "logoDark": "./assets/logo-dark.svg"
       },
       "review": {
-        "demo_recording_url": "",
+        "demo_recording_url": "https://www.youtube.com/watch?v=NTptwET9YiQ",
         "commerce": false,
         "test_cases": {
           "positive": [
