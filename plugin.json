@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "myteampoint",
-  "version": "1.1.1",
-  "description": "Ask about all your computers and servers, find what needs attention, and prepare fixes that a person approves in MyTeamPoint.",
+  "version": "1.1.2",
+  "description": "Ask about your computers and servers and find what needs attention. The tools can also prepare changes in your name: restart devices and services, apply updates, change or delete data, email ticket replies and invitations, and draft invoices. Each change waits until a person approves it in MyTeamPoint. No tool pays or moves money.",
   "author": {
     "name": "MyTeamPoint",
     "url": "https://myteampoint.com"
