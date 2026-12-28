@@ -27,7 +27,7 @@ the client or send after their own edit.
    - **In one line**: how the month went.
    - **Health**: devices looked after, time online, alerts raised and
      resolved.
-   - **Security**: the score and how it moved, updates installed, threats
+   - **Security**: the score and how it moved, updates applied, threats
      found and handled, open exceptions.
    - **Backups**: last good backup per server, any failures.
    - **Work done**: tickets closed and the main changes.

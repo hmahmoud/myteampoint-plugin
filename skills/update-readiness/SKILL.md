@@ -13,7 +13,7 @@ Answer one question: is it safe to update this device now? Give a clear
 1. Find the device with `list_devices` or `list_personal_devices`. If the
    person named a group or a client, check each device and give one line per
    device.
-2. What would be installed: `list_missing_updates` and
+2. Pending updates: `list_missing_updates` and
    `list_pending_updates`. Note security updates, kernel updates and any
    that need a restart.
 3. Can it be undone: `list_backups`. A recent successful backup is needed
