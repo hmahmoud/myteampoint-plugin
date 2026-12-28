@@ -4,43 +4,11 @@ MyTeamPoint looks after computers and servers for IT providers, IT teams and
 people who run their own servers. This plugin connects your AI assistant to
 your MyTeamPoint account and adds five skills for everyday IT work.
 
-You need a MyTeamPoint account. Create one at https://myteampoint.com.
+You need a MyTeamPoint account. The plugin connects to the remote MyTeamPoint
+service at https://api.myteampoint.com/mcp. Claude and GitHub Copilot use
+the same five skills.
 
-## What the plugin contains
-
-- One connection to the MyTeamPoint server at `https://api.myteampoint.com/mcp`.
-- Five skills, each a plain text file under `skills/`.
-
-There are no hooks, no scripts, no local server and nothing to install or run
-on your computer.
-
-## Install
-
-The same plugin works in Claude and in GitHub Copilot.
-
-**GitHub Copilot in VS Code**
-
-1. Open the Command Palette and run `Chat: Install Plugin from Source`.
-2. Enter `https://github.com/hmahmoud/myteampoint-plugin`.
-3. Ask a question in agent mode, for example "Run my morning check". VS Code
-   opens the MyTeamPoint sign-in page the first time.
-
-**GitHub Copilot CLI**
-
-Add the plugin `hmahmoud/myteampoint-plugin`, as GitHub's own documentation
-describes.
-
-**Claude**
-
-Follow the steps at https://myteampoint.com/integrations/claude.
-
-**ChatGPT**
-
-Follow the steps at https://myteampoint.com/integrations/chatgpt.
-
-The repository describes the plugin twice, once in the format Claude reads and
-once in the Agent Plugins format GitHub Copilot reads. Both name the same
-MyTeamPoint server and the same five skills.
+[MyTeamPoint](https://myteampoint.com) | [Claude integration](https://myteampoint.com/integrations/claude) | [ChatGPT integration](https://myteampoint.com/integrations/chatgpt)
 
 ## Skills
 
